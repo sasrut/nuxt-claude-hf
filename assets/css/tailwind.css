@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Lato:wght@300;400;700&family=Pinyon+Script&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ─────────────────────────────────────── */
+:root {
+  --blush: #f9d5e5;
+  --petal: #f4a8c7;
+  --rose-mist: #e879a0;
+  --periwinkle: #b8c8ee;
+  --cornflower: #8faee0;
+  --lavender: #d4b8ee;
+  --lilac: #c3a0e0;
+  --cream: #fdf8f5;
+  --ink: #4a3060;
+  --ink-soft: #7a5c96;
+}
+
+/* ─── Base ──────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Typography Helpers ────────────────────────────────── */
+.font-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-script {
+  font-family: 'Pinyon Script', cursive;
+}
+
+.font-body {
+  font-family: 'Lato', sans-serif;
+}
+
+/* ─── Watercolor Background ─────────────────────────────── */
+.watercolor-bg {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(249, 213, 229, 0.85) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 10%, rgba(184, 200, 238, 0.75) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(212, 184, 238, 0.65) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 80% 60%, rgba(244, 168, 199, 0.45) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 20% 70%, rgba(184, 200, 238, 0.55) 0%, transparent 60%),
+    #fdf8f5;
+}
+
+/* ─── Floating Orbs ─────────────────────────────────────── */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  filter: blur(40px);
+  opacity: 0.45;
+}
+
+.orb-1 {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, #f9d5e5, #d4b8ee);
+  top: -120px;
+  left: -100px;
+  animation: drift1 18s ease-in-out infinite;
+}
+
+.orb-2 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, #b8c8ee, #c3a0e0);
+  top: 30%;
+  right: -80px;
+  animation: drift2 22s ease-in-out infinite;
+}
+
+.orb-3 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, #f4a8c7, #b8c8ee);
+  bottom: -80px;
+  left: 30%;
+  animation: drift3 16s ease-in-out infinite;
+}
+
+.orb-4 {
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, #d4b8ee, #f9d5e5);
+  top: 60%;
+  left: 10%;
+  animation: drift1 24s ease-in-out infinite reverse;
+}
+
+@keyframes drift1 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(30px, -20px) scale(1.05);
+  }
+
+  66% {
+    transform: translate(-20px, 15px) scale(0.97);
+  }
+}
+
+@keyframes drift2 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  40% {
+    transform: translate(-25px, 20px) scale(1.08);
+  }
+
+  70% {
+    transform: translate(15px, -10px) scale(0.95);
+  }
+}
+
+@keyframes drift3 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(-15px, -25px) scale(1.06);
+  }
+}
+
+/* ─── Sparkle Stars ─────────────────────────────────────── */
+.star {
+  position: absolute;
+  pointer-events: none;
+  color: var(--petal);
+  font-size: 14px;
+  animation: twinkle var(--dur, 3s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5) rotate(0deg);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: scale(1.2) rotate(20deg);
+  }
+}
+
+/* ─── Glass Card ─────────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 32px rgba(140, 80, 180, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 40px rgba(140, 80, 180, 0.12), 0 1px 0 rgba(255, 255, 255, 0.95) inset;
+}
+
+/* ─── Tarot Card Border ──────────────────────────────────── */
+.tarot-border {
+  border: 1.5px solid;
+  border-image: linear-gradient(135deg, #f4a8c7, #b8c8ee, #d4b8ee, #f4a8c7) 1;
+  border-radius: 24px !important;
+  border-image-slice: 1;
+  position: relative;
+}
+
+/* ─── Shimmer Button ─────────────────────────────────────── */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e879a0 0%, #c084cc 50%, #818cf8 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+  color: white;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  border-radius: 9999px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-shimmer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.25) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn-shimmer:hover::before {
+  transform: translateX(100%);
+}
+
+.btn-shimmer:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 10px 30px rgba(200, 100, 200, 0.35);
+}
+
+.btn-shimmer:active {
+  transform: scale(0.97);
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ─── Step Dots ─────────────────────────────────────────── */
+.step-dot-active {
+  background: linear-gradient(90deg, #e879a0, #a78bfa);
+}
+
+.step-dot-done {
+  background: linear-gradient(90deg, #f4a8c7, #c084cc);
+}
+
+.step-dot-idle {
+  background: rgba(212, 184, 238, 0.4);
+  border: 1px solid rgba(212, 184, 238, 0.7);
+}
+
+/* ─── Custom Scrollbar ───────────────────────────────────── */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(#f4a8c7, #b8c8ee);
+  border-radius: 10px;
+}
+
+/* ─── Picker Tag ─────────────────────────────────────────── */
+.tag-base {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-radius: 9999px;
+  padding: 0.45rem 1.1rem;
+  border-width: 1.5px;
+  border-style: solid;
+  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.tag-base:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 18px rgba(180, 100, 200, 0.18);
+}
+
+.tag-base:active {
+  transform: scale(0.96);
+}
